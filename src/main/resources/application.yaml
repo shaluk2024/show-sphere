@@ -1,0 +1,67 @@
+# ========================================
+# ShowSphere - Application Configuration
+# ========================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: showsphere
+
+  # PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/showsphere_db
+    username: postgres
+    password: root
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          min-idle: 2
+
+  # Keycloak OAuth2 Resource Server
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/showsphere
+#          jwk-set-uri: http://localhost:8180/realms/showsphere/protocol/openid-connect/certs
+
+# ========================================
+# ShowSphere Custom Config
+# ========================================
+showsphere:
+  redis:
+    seat-lock-ttl-seconds: 300     # 5 minutes seat hold
+    show-cache-ttl-seconds: 600    # 10 min show cache
+  booking:
+    max-seats-per-booking: 10
+    booking-expiry-minutes: 10
+  thread-pool:
+    core-size: 10
+    max-size: 50
+    queue-capacity: 100
+
+logging:
+  level:
+    com.showsphere: DEBUG
+    org.springframework.security: INFO
